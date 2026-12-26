@@ -89,6 +89,23 @@ header .btn{display:none}table,tbody,tr,td{display:block}tr:first-child{display:
 .brief textarea{width:100%;min-height:230px;border:1px solid var(--l);border-radius:14px;background:#fff;padding:14px 16px;resize:vertical}
 .brief .acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.brief .btn{background:var(--b);border-color:var(--b);color:#fff}.brief .btn.line{background:none;color:var(--i);border-color:var(--i)}.brief p.note{margin:6px 0 0;font-size:14px}
 @media(max-width:620px){#mine{grid-template-columns:repeat(var(--colsm),minmax(0,1fr))}.brief{padding:20px}.brief .btn{width:100%}}
+
+/* animations */
+h1 .l1{display:block;animation:up .7s .05s backwards}.hero h1 em{animation:up .8s .55s backwards}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+.team svg{overflow:visible;transform-origin:50% 100%}
+.qm{font:700 13px Sans,Arial;fill:#8b8e99;stroke:none;opacity:0;animation:float 2.4s ease-in-out infinite}.team .unk .qm{opacity:1}
+@keyframes float{50%{transform:translateY(-3px)}}
+.team .wave{animation:wave .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes wave{0%{transform:scale(.7)}45%{transform:translateY(-14px) scale(1.15)}100%{transform:none}}
+.fly{position:fixed;z-index:20;pointer-events:none}
+.fly.words{background:var(--b);color:#fff;border-radius:20px;padding:7px 14px;font:italic 16px/1.3 Serif,Georgia;white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 24px #2349ff55}
+mark{background:var(--b);color:#fff;border-radius:6px;padding:1px 4px}
+.counts b{width:max-content}
+.flow div{position:relative}.flow div::before{content:"";position:absolute;left:0;top:-2px;height:3px;width:100%;background:var(--b);transform:scaleX(0);transform-origin:left;transition:transform .45s linear}
+.flow.run div::before{transform:scaleX(1)}.flow.run div:nth-child(2)::before{transition-delay:.45s}.flow.run div:nth-child(3)::before{transition-delay:.9s}.flow.run div:nth-child(4)::before{transition-delay:1.35s}.flow.run div:nth-child(5)::before{transition-delay:1.8s}
+.brief .btn.ok{background:#0b0d12;border-color:#0b0d12;animation:wave .4s}
+body{overflow-x:hidden}
 </style>
 </head>
 <body>
@@ -98,7 +115,7 @@ header .btn{display:none}table,tbody,tr,td{display:block}tr:first-child{display:
 
 <main id="haut">
 <div class="hero w">
-<h1>Vous avez formé <span style="white-space:nowrap"><span id="nb">12</span>&nbsp;personnes.</span> <em>Qui s’en sert encore&nbsp;?</em></h1>
+<h1><span class="l1">Vous avez formé <span style="white-space:nowrap"><span id="nb">12</span>&nbsp;personnes.</span></span> <em>Qui s’en sert encore&nbsp;?</em></h1>
 <div class="pick"><label for="size">Combien de personnes avez-vous formées ? Faites glisser.</label><input id="size" type="range" min="5" max="40" value="12"></div>
 <div class="team" id="mine" role="img"></div>
 <div class="counts" id="mycounts"></div>
@@ -224,12 +241,12 @@ async function send(value){
  else if(data.use==='oui'&&(!data.before||!data.after)&&!asked.includes('time'))next='time'
  else if(!data.block&&!asked.includes('stop')&&!asked.includes('help'))next=data.use==='non'?'stop':'help'
  if(next&&turns.length<4){asked.push(next);current=next}else done=true
- drawChat();drawRead()
+ drawChat();drawRead();flyQuotes(got)
 }
 
 /* Ce qui a été compris */
 function drawRead(message){
- const quote=k=>data.q[k]?'<q>'+esc(data.q[k])+'</q>':''
+ const quote=k=>data.q[k]?'<q data-k="'+k+'">'+esc(data.q[k])+'</q>':''
  const opts=(list,v)=>list.map(([k,l])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+l+'</option>').join('')
  $('read').innerHTML=(message?'<p class="note" style="margin-bottom:12px">'+message+'</p>':'')+
  '<div class="read"><div class="field"><label for="use">Utilise encore</label><div><select id="use">'+opts([['inconnu','On ne sait pas'],['oui','Oui'],['non','Non']],data.use)+'</select>'+quote('use')+'</div></div>'+
@@ -241,7 +258,7 @@ function drawRead(message){
   if(data.use==='inconnu'){$('after-add').textContent='On ne sait pas si cette personne s’en sert : elle n’est pas comptée. C’est la règle.';return}
   added={...data,q:{...data.q}};drawRead();drawReport()
   const line=added.q.block;if(line&&!$('blocks').value.includes(line))$('blocks').value+='\n'+line
-  $('bilan').scrollIntoView()
+  join()
  }
 }
 
@@ -275,13 +292,14 @@ $('go').onclick=async()=>{
  try{
   const plan=await post('/',{text}),cols=[['former','Quoi former'],['automatiser','Quoi automatiser'],['commencer','Par quoi commencer']]
   out.innerHTML=cols.some(([k])=>plan[k])?'<div class="steps">'+cols.map(([k,title])=>{const p=plan[k];return '<div class="step"><h3>'+title+'</h3><div>'+(p?'<b>'+esc(p.action)+'</b><div class="note">'+(p.regle?'Règle fixe, sans IA':'Proposé par l’IA')+'</div>':'<span class="note">Rien dans les blocages ne le justifie.</span>')+'</div>'+(p?'<q>'+esc(p.preuve)+'</q>':'<span></span>')+'</div>'}).join('')+'</div><p class="note" style="margin-top:14px">À vérifier par la personne qui forme. Ce plan n’est transmis à personne.</p>':'<p class="note">Rien d’assez clair pour proposer une action. Décrivez un blocage plus précis.</p>'
+ flyPlan()
  }catch(e){out.innerHTML='<p class="note">'+(e===429?'Trop de demandes d’affilée. Réessayez dans une minute.':'L’IA est indisponible pour le moment.')+'</p>'}
  button.disabled=false;button.textContent='Proposer un plan'
 }
 /* L'ouverture : l'équipe du visiteur */
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
 let timers=[],shown=false
-const person='<svg class="unk" viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg>'
+const person='<svg class="unk" viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/><text class="qm" x="12" y="32" text-anchor="middle">?</text></svg>'
 function mineCounts(on,stop,unk){
  const q=v=>shown?v:'?'
  $('mycounts').innerHTML=[[q(on),'s’en servent encore'],[q(stop),'ont arrêté'],[unk,shown?'n’ont pas répondu':'vous ne savez pas']].map(([v,l])=>'<div><b>'+v+'</b><span><i></i>'+l+'</span></div>').join('')
@@ -292,21 +310,25 @@ function mine(){
  const n=+$('size').value
  $('nb').textContent=n
  $('mine').style.setProperty('--cols',Math.min(n,20));$('mine').style.setProperty('--colsm',Math.min(n,10))
- $('mine').innerHTML=person.repeat(n)
+ const team=$('mine'),had=team.children.length
+ while(team.children.length<n){const i=team.children.length;team.insertAdjacentHTML('beforeend',person);team.lastElementChild.style.animationDelay=(had?(i-had)*30:600+i*60)+'ms';team.lastElementChild.lastElementChild.style.animationDelay=(i%6)*.25+'s'}
+ while(team.children.length>n)team.lastElementChild.remove()
+ ;[...team.children].forEach(s=>s.setAttribute('class','unk'))
  mineCounts(0,0,n)
  $('verdict').textContent='Aujourd’hui, pour combien d’entre elles le savez-vous ?'
  $('reveal').textContent='Voir ce qu’on saurait dans un mois';$('reveal').classList.add('pulse')
 }
 $('size').oninput=()=>{mine();brief()}
+$('brief').onfocus=()=>finish()
 $('reveal').onclick=()=>{
  mine();shown=true
  const n=+$('size').value,on=Math.round(n*.65),stop=Math.round(n*.15),all=[...$('mine').children]
  $('reveal').classList.remove('pulse');$('reveal').textContent='Rejouer';$('verdict').textContent=''
  mineCounts(0,0,n)
  let a=0,b=0
- const end=()=>{$('verdict').innerHTML='Vous sauriez <strong>combien s’en servent</strong>, et <strong>quoi débloquer</strong>. Comment ? En leur posant la question.'}
+ const end=()=>{if(!calm)all.forEach((s,i)=>s.animate([{transform:'none'},{transform:'translateY(-10px)'},{transform:'none'}],{duration:420,delay:450+i*35,easing:'ease-out'}));$('verdict').innerHTML='Vous sauriez <strong>combien s’en servent</strong>, et <strong>quoi débloquer</strong>. Comment ? En leur posant la question.'}
  all.slice(0,on+stop).forEach((s,i)=>{
-  const paint=()=>{const k=i<on?'on':'stop';s.setAttribute('class',k+' pop');k==='on'?a++:b++;mineCounts(a,b,n-a-b);if(i===on+stop-1)end()}
+  const paint=()=>{const k=i<on?'on':'stop';s.style.animationDelay='0ms';s.setAttribute('class',k+' wave');k==='on'?a++:b++;mineCounts(a,b,n-a-b);if(i===on+stop-1)end()}
   calm?paint():timers.push(setTimeout(paint,250+i*Math.min(110,1800/(on+stop))))
  })
 }
@@ -315,24 +337,99 @@ $('reveal').onclick=()=>{
 const WHO=[['commerciale','Commerciale'],['administrative','Administrative'],['marketing','Marketing'],['des ressources humaines','Ressources humaines']]
 const WHY=[['','Je ne sais pas encore'],['l’accès à l’outil','L’accès à l’outil'],['le manque d’exemple adapté','Pas d’exemple adapté'],['le manque de temps','Le temps'],['le doute sur le résultat','La confiance']]
 let who='commerciale',why=''
-function brief(){
- $('brief').value='Bonjour Clément, bonjour Alexis,\nJ’ai formé '+$('size').value+' personnes de mon équipe '+who+' à l’IA. Je veux savoir qui s’en sert encore un mois après.\n'+(why?'Le frein que je vois : '+why+'.':'Je ne connais pas encore leur principal frein.')+'\nPouvons-nous choisir ensemble une première tâche à suivre ?'
+let typer,full=''
+function finish(){if(typer){clearInterval(typer);typer=null;$('brief').value=full}}
+function brief(live){
+ clearInterval(typer);typer=null
+ const old=$('brief').value
+ full='Bonjour Clément, bonjour Alexis,\nJ’ai formé '+$('size').value+' personnes de mon équipe '+who+' à l’IA. Je veux savoir qui s’en sert encore un mois après.\n'+(why?'Le frein que je vois : '+why+'.':'Je ne connais pas encore leur principal frein.')+'\nPouvons-nous choisir ensemble une première tâche à suivre ?'
+ let i=0;while(i<old.length&&old[i]===full[i])i++
+ if(live===true&&!calm){const step=Math.max(2,Math.ceil((full.length-i)/40));typer=setInterval(()=>{i+=step;$('brief').value=full.slice(0,i);if(i>=full.length)finish()},18)}
+ else $('brief').value=full
  link();$('copied').textContent='Rien ne part sans vous.'
 }
-function link(){$('mail').href='mailto:contact@axem-ia.fr?subject='+encodeURIComponent('Suivi après formation IA')+'&body='+encodeURIComponent($('brief').value)}
+function link(){$('mail').href='mailto:contact@axem-ia.fr?subject='+encodeURIComponent('Suivi après formation IA')+'&body='+encodeURIComponent(typer?full:$('brief').value)}
 function pills(id,list,get,set){
- const draw=()=>{$(id).innerHTML=list.map(([v,l])=>'<button type="button" aria-pressed="'+(v===get())+'">'+l+'</button>').join('');[...$(id).children].forEach((el,i)=>el.onclick=()=>{set(list[i][0]);draw();brief()})}
+ const draw=()=>{$(id).innerHTML=list.map(([v,l])=>'<button type="button" aria-pressed="'+(v===get())+'">'+l+'</button>').join('');[...$(id).children].forEach((el,i)=>el.onclick=()=>{set(list[i][0]);draw();brief(true)})}
  draw()
 }
+let back
 async function copy(){
+ finish()
  try{await navigator.clipboard.writeText($('brief').value)}catch(e){$('brief').select();document.execCommand('copy')}
  $('copied').textContent='Demande copiée. Collez-la au moment de réserver.'
+ const b=$('copy');b.textContent='✓ Copié';b.classList.add('ok');clearTimeout(back);back=setTimeout(()=>{b.textContent='Copier ma demande';b.classList.remove('ok')},2000)
 }
 $('copy').onclick=copy;$('book').onclick=()=>{copy()};$('brief').oninput=link
 
+/* Animations */
+function countUp(box){
+ box.querySelectorAll('b,td.num').forEach(el=>{
+  const node=el.firstChild;if(!node||node.nodeType!==3)return
+  const text=node.textContent,end=parseInt(text,10);if(!end)return
+  const t0=performance.now()
+  const tick=t=>{const p=Math.min(1,(t-t0)/900);node.textContent=text.replace(/^\d+/,Math.round(end*p));if(p<1)requestAnimationFrame(tick)}
+  requestAnimationFrame(tick)
+ })
+}
+function fly(from,to,html,cls,delay){
+ return new Promise(done=>{
+  if(calm||!document.body.animate)return done()
+  setTimeout(()=>{
+   const a=from(),b=to();if(!a||!b)return done()
+   const el=document.createElement('div');el.className='fly '+cls;el.innerHTML=html;el.style.left=a.x+'px';el.style.top=a.y+'px';document.body.appendChild(el)
+   const dx=b.x-a.x,dy=b.y-a.y
+   el.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+dx*.5+'px,'+(dy*.5-50)+'px) scale(1.12)',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale(.95)'}],{duration:750,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).onfinish=()=>{el.remove();done()}
+  },delay)
+ })
+}
+const spot=el=>{if(!el||!el.isConnected)return null;const r=el.getBoundingClientRect();return {x:r.left,y:r.top}}
+const flash=el=>el&&!calm&&el.animate([{background:'#2349ff2e'},{background:'transparent'}],{duration:900})
+function flyQuotes(got){
+ if(calm)return
+ const keys=[['utilise','use'],['avant','before'],['apres','after'],['blocage','block']]
+ const msg=[...document.querySelectorAll('#chat .msg.you')].pop();if(!msg)return
+ const said=turns[turns.length-1].a,low=said.toLowerCase()
+ let order=0
+ keys.forEach(([g,k])=>{
+  const q=document.querySelector('#read q[data-k="'+k+'"]');if(!got[g]||!q)return
+  const i=low.indexOf(got[g].preuve.toLowerCase());if(i<0)return
+  const piece=said.slice(i,i+got[g].preuve.length)
+  if(!msg.querySelector('mark'))msg.innerHTML=esc(said.slice(0,i))+'<mark>'+esc(piece)+'</mark>'+esc(said.slice(i+piece.length))
+  q.style.visibility='hidden'
+  fly(()=>spot(msg.querySelector('mark')),()=>spot(q),'« '+esc(piece)+' »','words',450+order++*550).then(()=>{q.style.visibility='';flash(q.closest('.field'))})
+ })
+}
+function join(){
+ const smooth=calm?'auto':'smooth'
+ $('team').scrollIntoView({behavior:smooth,block:'center'})
+ const me=$('team').querySelector('.me');if(!me||calm)return
+ const which=added.use==='oui'?0:1,nums=$('counts').querySelectorAll('b'),now=[...nums].map(b=>+b.textContent)
+ const t=totals(),end=[t.on,t.stop,t.unknown],old=end.slice();old[which]--;old[2]++
+ me.style.visibility='hidden';const hold=()=>nums.forEach((b,i)=>b.textContent=old[i]);hold();const keep=setInterval(hold,50)
+ const color=added.use==='oui'?'#2349ff':'#0b0d12'
+ fly(()=>({x:innerWidth/2,y:innerHeight-60}),()=>spot(me),'<svg viewBox="0 0 24 38" style="width:'+me.getBoundingClientRect().width+'px;fill:'+color+'"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg>','',1000).then(()=>{
+  clearInterval(keep);me.style.visibility='';nums.forEach((b,i)=>b.textContent=end[i])
+  ;[nums[which],nums[2]].forEach(b=>b.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:500}))
+ })
+}
+function flyPlan(){
+ if(calm)return
+ const area=$('blocks'),lines=area.value.split('\n'),lh=parseFloat(getComputedStyle(area).lineHeight)||26
+ const clean=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/[«»".!?]/g,'')
+ document.querySelectorAll('#plan .step').forEach((step,i)=>{
+  const q=step.querySelector('q');if(!q)return
+  const n=Math.max(0,lines.findIndex(l=>clean(l).includes(clean(q.textContent))))
+  step.style.animation='none';step.style.opacity=0
+  const words=q.textContent.length>44?q.textContent.slice(0,42)+'…':q.textContent
+  fly(()=>{const r=area.getBoundingClientRect();return {x:r.left+18,y:r.top+16+n*lh}},()=>spot(step.querySelector('h3')),esc(words),'words',i*600).then(()=>{step.style.opacity=1;step.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:400});flash(step)})
+ })
+}
+if(!calm&&'IntersectionObserver' in window){const flow=document.querySelector('.flow'),o=new IntersectionObserver(l=>{if(l[0].isIntersecting){flow.classList.add('run');o.disconnect()}},{threshold:.3});o.observe(flow)}
+
 /* Apparition au défilement */
 if(!calm&&'IntersectionObserver' in window){
- const seen=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.08})
+ const seen=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target);if(e.target.id==='table'||e.target.id==='counts')countUp(e.target)}}),{threshold:.08})
  document.querySelectorAll('.head,#repondre .two,#team,#counts,#say,#table,.flow>div,.band .two>div').forEach((el,i)=>{el.classList.add('rv');if(el.parentNode.className==='flow')el.style.transitionDelay=(i%5)*.12+'s';seen.observe(el)})
 }
 pills('who',WHO,()=>who,v=>who=v);pills('why',WHY,()=>why,v=>why=v)
