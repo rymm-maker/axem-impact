@@ -304,7 +304,7 @@ $('reveal').onclick=()=>{
  $('reveal').classList.remove('pulse');$('reveal').textContent='Rejouer';$('verdict').textContent=''
  mineCounts(0,0,n)
  let a=0,b=0
- const end=()=>{$('verdict').innerHTML='Vous sauriez <strong>qui relancer</strong>, et <strong>quoi débloquer</strong>. Comment ? En leur posant la question.'}
+ const end=()=>{$('verdict').innerHTML='Vous sauriez <strong>combien s’en servent</strong>, et <strong>quoi débloquer</strong>. Comment ? En leur posant la question.'}
  all.slice(0,on+stop).forEach((s,i)=>{
   const paint=()=>{const k=i<on?'on':'stop';s.setAttribute('class',k+' pop');k==='on'?a++:b++;mineCounts(a,b,n-a-b);if(i===on+stop-1)end()}
   calm?paint():timers.push(setTimeout(paint,250+i*Math.min(110,1800/(on+stop))))
