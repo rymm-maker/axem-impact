@@ -165,6 +165,14 @@ details.tech>summary{font:400 26px AxemDisplay,Georgia,serif;margin-bottom:10px}
 .rv{transform:translateY(46px) scale(.965);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}.rv.in{transform:none}
 @media(max-width:620px){#story{height:430vh}.crowd{grid-template-columns:repeat(5,minmax(0,1fr));width:min(250px,70%);gap:10px}.foot small{font-size:12px}.key{gap:12px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){#story{height:auto}.stage{position:static;height:auto;padding:64px 5%}.foot{display:none}}
+
+/* entrée */
+#story{height:440vh}.stage{top:0;height:calc(100vh - 76px);height:calc(100svh - 76px);gap:clamp(18px,4vh,44px);padding-bottom:40px}
+.cta{opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .5s,transform .5s;background:var(--c);border-color:var(--c);color:var(--i)}.cta:hover{background:#fff}.cta.on{opacity:1;pointer-events:auto;transform:none}
+.hint{color:var(--c);animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}
+#again-exo{margin-top:12px;background:none;border:1px solid var(--i);border-radius:30px;padding:10px 18px;width:auto;min-height:0;display:inline-block}#again-exo[hidden]{display:none}
+@media(max-width:620px){#story{height:370vh}.stage{height:calc(100svh - 68px)}.foot{font-size:11px;gap:10px}}
+@media(prefers-reduced-motion:reduce){#story{height:auto}.stage{height:auto}.cta{opacity:1;pointer-events:auto;transform:none}}
 </style>
 </head>
 <body>
@@ -173,31 +181,31 @@ details.tech>summary{font:400 26px AxemDisplay,Georgia,serif;margin-bottom:10px}
 <a class="btn" href="#demande">Réserver 30 minutes</a></div></header>
 
 <main id="haut">
-<div class="phases" aria-label="Les trois temps"><div class="w"><a href="#avant" data-p="avant"><b>1</b> Avant la formation</a><a href="#pendant" data-p="pendant"><b>2</b> Pendant</a><a href="#repondre" data-p="apres"><b>3</b> Après</a></div></div>
-<div class="hero w" id="avant">
-<a class="peek" href="#bilan"><span class="mini"><svg viewBox="0 0 24 38" aria-hidden="true" class="on"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="on"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="on"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="on"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="on"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="on"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="on"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="on"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="on"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="on"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="on"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="on"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="stop"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="stop"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="stop"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="unk"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="unk"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="unk"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="unk"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true" class="unk"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg></span><span><b>Un mois après la formation : 12 sur 15</b> répondants s’en servent encore, 5 n’ont pas répondu. <u>Voir le bilan</u> <small>Exemple fictif</small></span></a>
-<h1><span class="l1">Quelle tâche prend trop de temps</span> <em>à votre équipe&nbsp;?</em></h1>
-<p class="lead">Écrivez-la avec vos mots. Vous voyez ce que l’IA peut préparer, ce qui reste humain, et comment AXEM vous aide.</p>
-<form id="ask" class="ask"><textarea id="mytask" maxlength="600" aria-label="La tâche qui prend trop de temps" placeholder="Exemple : nous ressaisissons les devis."></textarea><button class="btn pulse" id="askgo">Voir mon plan</button></form>
-<div class="chips" id="ideas"><button type="button">Mes commerciaux passent leurs soirées à recopier leurs comptes rendus.</button><button type="button">Notre assistante RH répond toujours aux mêmes courriers de candidats.</button><button type="button">Sur nos chantiers, répondre aux appels d’offres prend des journées.</button></div>
-<p class="note">N’écrivez aucun nom ni donnée confidentielle. Votre phrase est envoyée à une IA (Cloudflare Workers AI) et notre code ne l’enregistre pas.</p>
-<div id="card" aria-live="polite"></div>
-</div>
-
 <section id="story" aria-label="Une équipe du bâtiment, de la formation au bilan">
 <div class="stage">
 <div class="caps">
-<p class="on">Une entreprise du bâtiment.<br><em>20 personnes, des appels d’offres.</em></p>
-<p>AXEM les forme.<br><em>Sur leurs propres dossiers.</em></p>
+<p class="on">Vous formez votre équipe à l’IA.<br><em>Et un mois après&nbsp;?</em></p>
+<p>Ici, 20 personnes du bâtiment.<br><em>AXEM les forme sur leurs dossiers.</em></p>
 <p>Puis un mois passe.<br><em class="day">Jour <span id="day">1</span></em></p>
 <p><em>12 sur 15</em> s’en servent encore.<br>3 non. 5 n’ont pas répondu.</p>
 <p>Deux n’ont pas accès à l’outil.<br><em>Voilà quoi débloquer.</em></p>
 </div>
 <div class="crowd" id="crowd"><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg><svg viewBox="0 0 24 38" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M2 37c0-13 4-19 10-19s10 6 10 19z"/></svg></div>
 <p class="key" id="key"><span class="k1">s’en servent</span><span class="k2">ne l’utilisent pas</span><span class="k3">sans réponse</span></p>
-<div class="foot"><span class="meter"><span id="meter"></span></span><small>Exemple fictif · faites défiler</small><a href="#pendant">Passer</a></div>
+<a class="btn cta" id="cta" href="#avant" tabindex="-1">Et chez vous&nbsp;?</a>
+<div class="foot"><span class="meter"><span id="meter"></span></span><small>Exemple fictif</small><span class="hint" id="hint">Faites défiler ↓</span><a href="#avant">Passer</a></div>
 </div>
 </section>
+
+<div class="phases" aria-label="Les trois temps"><div class="w"><a href="#avant" data-p="avant"><b>1</b> Avant la formation</a><a href="#pendant" data-p="pendant"><b>2</b> Pendant</a><a href="#repondre" data-p="apres"><b>3</b> Après</a></div></div>
+<div class="hero w" id="avant">
+<h1><span class="l1">Chez vous, quelle tâche</span> <em>prend trop de temps&nbsp;?</em></h1>
+<p class="lead">Écrivez-la avec vos mots. Vous voyez ce que l’IA peut préparer, ce qui reste humain, et comment AXEM vous aide.</p>
+<form id="ask" class="ask"><textarea id="mytask" maxlength="600" aria-label="La tâche qui prend trop de temps" placeholder="Exemple : nous ressaisissons les devis."></textarea><button class="btn pulse" id="askgo">Voir mon plan</button></form>
+<div class="chips" id="ideas"><button type="button">Mes commerciaux passent leurs soirées à recopier leurs comptes rendus.</button><button type="button">Notre assistante RH répond toujours aux mêmes courriers de candidats.</button><button type="button">Sur nos chantiers, répondre aux appels d’offres prend des journées.</button></div>
+<p class="note">N’écrivez aucun nom ni donnée confidentielle. Votre phrase est envoyée à une IA (Cloudflare Workers AI) et notre code ne l’enregistre pas.</p>
+<div id="card" aria-live="polite"></div>
+</div>
 
 <section class="part during" id="pendant"><div class="w">
 <span class="tag">2 · Pendant la formation</span>
@@ -210,7 +218,7 @@ details.tech>summary{font:400 26px AxemDisplay,Georgia,serif;margin-bottom:10px}
 <button type="button" data-k="1">Attestation d’assurance décennale<i>page 3</i></button>
 <button type="button" data-k="2">Planning prévisionnel des travaux<i>page 3</i></button>
 <button type="button" data-k="3">Date de la visite du site<i>?</i></button>
-<p id="exo-say" aria-live="polite">0 ligne vérifiée sur 3.</p></div></div></div>
+<p id="exo-say" aria-live="polite">0 ligne vérifiée sur 3.</p><button type="button" id="again-exo" hidden>Recommencer l’exercice</button></div></div></div>
 </div></section>
 
 <section class="part" id="repondre"><div class="w">
@@ -496,12 +504,13 @@ function showPlan(r,said){
 
 /* L'exercice : chaque ligne renvoie à sa source */
 const checked=new Set()
-document.querySelectorAll('.sheet button').forEach(b=>b.onclick=()=>{
+const lines=[...document.querySelectorAll('.sheet button[data-k]')]
+lines.forEach(b=>b.onclick=()=>{
  const k=b.dataset.k,src=document.querySelector('.doc [data-s="'+k+'"]')
  const show=()=>{
   document.querySelectorAll('.doc [data-s]').forEach(s=>s.classList.toggle('lit',s===src))
   b.classList.add(k==='3'?'warn':'ok');b.querySelector('i').textContent=k==='3'?'à demander':'✓ page 3'
-  checked.add(k)
+  checked.add(k);$('again-exo').hidden=checked.size<3
   $('exo-say').innerHTML=checked.size<3?(k==='3'?'<b>Aucune date dans le document.</b> Il faut la demander, pas la deviner. ':'La phrase est bien dans le document. ')+checked.size+' sur 3.':'<b>2 pièces retrouvées, 1 date à demander.</b> Le réflexe à prendre : retrouver la preuve et repérer ce qui manque. <a href="https://axem-ia.fr/formation-ia-btp-appels-offres" target="_blank" rel="noopener">La formation AXEM pour les appels d’offres</a>'
  }
  if(calm)return show()
@@ -514,14 +523,16 @@ const clamp=v=>Math.max(0,Math.min(1,v))
 let queued=false
 function scene(){
  queued=false
- const box=story.getBoundingClientRect(),p=calm?.99:clamp((56-box.top)/(story.offsetHeight-innerHeight+56)),t=p*5,step=Math.min(4,Math.floor(t))
+ const box=story.getBoundingClientRect(),p=calm?.99:clamp(-box.top/(story.offsetHeight-innerHeight)),t=p*5,step=Math.min(4,Math.floor(t))
  caps.forEach((c,i)=>c.classList.toggle('on',i===step))
  $('day').textContent=Math.round(1+29*clamp((t-2)*1.25))
  $('meter').style.width=p*100+'%'
  $('key').classList.toggle('on',step>=3)
+ $('cta').classList.toggle('on',step===4);$('cta').tabIndex=step===4?0:-1
+ $('hint').style.visibility=step<4?'visible':'hidden'
  $('crowd').style.transform='scale('+(1.18-.18*clamp(t))+')'
  crowd.forEach((s,i)=>{
-  const come=calm?1:clamp((t+.45)*2.2-i*.07)
+  const come=calm?1:clamp((t+.7)*3-i*.055)
   s.style.opacity=come;s.style.transform='translateY('+(1-come)*46+'px) scale('+(.6+.4*come)+')'
   let k='wait'
   if(step===1&&i<(t-1)*26)k='trained'
@@ -533,6 +544,13 @@ function scene(){
 }
 const tick=()=>{if(!queued){queued=true;requestAnimationFrame(scene)}}
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);scene()
+if(!calm)crowd.forEach((s,i)=>s.animate([{opacity:0,transform:'translateY(60px) scale(.5)'},{opacity:s.style.opacity,transform:s.style.transform}],{duration:900,delay:250+i*45,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}))
+
+$('again-exo').onclick=()=>{
+ checked.clear();$('again-exo').hidden=true;$('exo-say').textContent='0 ligne vérifiée sur 3.'
+ document.querySelectorAll('.doc [data-s]').forEach(s=>s.classList.remove('lit'))
+ lines.forEach(b=>{b.classList.remove('ok','warn');b.querySelector('i').textContent=b.dataset.k==='3'?'?':'page 3'})
+}
 
 /* Où l'on en est */
 const marks=[...document.querySelectorAll('.phases a')]
