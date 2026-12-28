@@ -178,6 +178,12 @@ details.tech>summary{font:400 26px AxemDisplay,Georgia,serif;margin-bottom:10px}
 .band h2 em{color:#c0cbff}
 .cells>div{border:2px solid transparent}.cells>div:nth-child(3){border-color:var(--b)}
 @media(max-width:620px){#avant textarea{min-height:120px}}
+#counts>div{cursor:pointer;border-radius:14px;transition:background .2s}#counts>div:hover,#counts>div.open{background:#e4e9ff}#counts>div:focus-visible{outline:3px solid var(--b)}
+.proof{margin:14px 0 0}.proof:not(:empty){background:#fff;border-radius:18px;padding:18px 20px}.proof p{margin:6px 0}.proof q{display:block}.proof .mine{background:#e4e9ff;border-radius:8px;padding:4px 10px}
+.dir{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:36px 0 24px;border-top:2px solid var(--i);padding-top:24px}
+#teams{width:100%;margin:12px 0}#todo{list-style:none;margin:12px 0 0;padding:0}#todo li{padding:14px 0;border-bottom:1px solid #0b0d1222}#todo small{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--b);margin-bottom:4px}#todo b{display:block}
+@media(max-width:760px){.dir{grid-template-columns:1fr;gap:24px}}
+.live{display:block;background:var(--b);color:#fff;border-radius:22px;padding:20px 24px;margin:0 0 28px;text-decoration:none}.live b{display:block;font:26px/1.2 AxemDisplay,Georgia,serif;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -227,7 +233,7 @@ details.tech>summary{font:400 26px AxemDisplay,Georgia,serif;margin-bottom:10px}
 </div></section>
 
 <section class="part" id="repondre"><div class="w">
-<div class="head"><div><span class="tag">3 · Après la formation</span><h2>Est-ce que ça sert&nbsp;? <em>On le demande.</em></h2></div><p>Un mois après, prenez la place d’un salarié. L’IA lit, vous vérifiez, le bilan change.</p></div>
+<div class="head"><div><span class="tag">3 · Après la formation</span><h2>Est-ce que ça sert&nbsp;? <em>On le demande.</em></h2></div><p>Un mois après, prenez la place d’un salarié. L’IA lit, vous vérifiez, le bilan change.</p></div><a class="live" href="direct.html"><b>Essayez à deux écrans</b><span>Scannez un code avec votre téléphone, répondez, et le bilan change sur cet écran.</span></a>
 <div class="two">
 <div><span class="tag">L’échange · vous parlez à un agent automatique</span><div class="chat" id="chat" aria-live="polite"></div><div id="answer"></div>
 <p class="note" style="margin-top:14px">N’écrivez aucun nom ni donnée confidentielle. Vos réponses sont envoyées à une IA (Cloudflare Workers AI) et notre code ne les enregistre pas.</p></div>
@@ -239,7 +245,9 @@ details.tech>summary{font:400 26px AxemDisplay,Georgia,serif;margin-bottom:10px}
 <p class="lead-s">La même équipe : Atelier Nord, entreprise du bâtiment, 20 personnes. Entreprise et chiffres fictifs.</p>
 <div class="team" id="team" role="img"></div>
 <div class="counts" id="counts"></div>
-<div class="say" id="say" aria-live="polite"></div>
+<div class="say" id="say" aria-live="polite"></div><div class="proof" id="proof" aria-live="polite"></div>
+<div class="dir"><div><span class="tag">Où ça prend, sans surveiller les personnes</span><table id="teams"></table><p class="note">Administratif : 2 réponses seulement. En dessous de 5, on ne détaille pas : ce groupe est réuni avec les travaux.</p></div>
+<div><span class="tag">Et maintenant</span><ol id="todo"></ol></div></div>
 <details class="more"><summary>Voir le détail des chiffres</summary><table id="table"></table></details>
 <details><summary>Comment lire ces chiffres</summary>
 <ul><li>L’usage porte sur les personnes qui ont répondu. Les autres restent inconnues.</li><li>Ce sont des réponses déclarées, pas des usages observés.</li><li>Un temps gagné par une personne ne se multiplie pas par toute l’équipe.</li><li>Du temps libéré n’est pas, à lui seul, de l’argent économisé.</li></ul></details>
@@ -568,7 +576,25 @@ function where(){
 addEventListener('scroll',where,{passive:true});where()
 reset();brief()
 </script>
-<style>main{position:relative;isolation:isolate}#fil{position:absolute;left:0;width:100%;z-index:-1;pointer-events:none;overflow:hidden}
+<script>(()=>{
+const SRC={use:['Oui, pour lister les pièces demandées.','Oui, je prépare le premier brouillon du mémoire avec.','Oui, avant 45 minutes, maintenant 30 avec la relecture.'],
+ no:['Non, je n’ai toujours pas de licence.','Je n’ai pas d’accès à l’outil sur mon poste.','Il me manque un exemple pour mon métier.']}
+const $=id=>document.getElementById(id);let open=null
+const proof=()=>{const box=$('proof');document.querySelectorAll('#counts>div').forEach((d,k)=>{d.classList.toggle('open',k===open);d.setAttribute('aria-expanded',k===open)})
+ if(open===null){box.innerHTML='<p class="note">Touchez un chiffre pour voir les réponses qui le justifient.</p>';return}
+ const t=[...document.querySelectorAll('#counts b')].map(b=>+b.textContent)
+ if(open===2){box.innerHTML='<p><b>Aucune réponse reçue.</b> On ne suppose rien sur ces personnes.</p>';return}
+ const mine=added&&turns.length&&((added.use==='oui')===(open===0))?turns[0].a:'',list=SRC[open===0?'use':'no']
+ const rest=(open===0?12:3)+(mine?1:0)-list.length-(mine?1:0)
+ box.innerHTML='<span class="tag">Réponses anonymes · fictives'+(mine?', sauf la vôtre':'')+'</span>'+(mine?'<p class="mine"><q>'+esc(mine)+'</q> (la vôtre)</p>':'')+list.map(x=>'<p><q>'+x+'</q></p>').join('')+(rest>0?'<p class="note">Et '+rest+' autres réponses.</p>':'')}
+const extra=()=>{
+ const yes=added&&added.use==='oui'?1:0,one=added?1:0,acc=2+(added&&added.block==='acces'?1:0),ex=1+(added&&added.block==='exemple'?1:0)
+ $('teams').innerHTML='<tr><th>Équipe</th><th>S’en servent encore</th></tr><tr><td>Études et appels d’offres</td><td><b>'+(6+yes)+' sur '+(7+one)+'</b> réponses</td></tr><tr><td>Travaux et administratif</td><td><b>6 sur 8</b> réponses</td></tr>'
+ $('todo').innerHTML='<li><small>À faire par vous</small><b>Débloquer l’accès à l’outil</b>'+acc+' personnes le demandent.</li><li><small>AXEM peut le préparer</small><b>Un modèle adapté au métier</b>'+ex+(ex>1?' personnes en ont':' personne en a')+' besoin.</li><li><small>Ensuite, si utile</small><b>Automatiser ce qui se répète</b><a href="https://axem-ia.fr/accompagnement" target="_blank" rel="noopener">Voir l’accompagnement AXEM</a></li>'
+ document.querySelectorAll('#counts>div').forEach((d,k)=>{d.tabIndex=0;d.setAttribute('role','button');d.onclick=()=>{open=open===k?null:k;proof()};d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d.click()}}})
+ proof()}
+const base=drawReport;drawReport=(...a)=>{base(...a);extra()};extra()
+})()</script><style>main{position:relative;isolation:isolate}#fil{position:absolute;left:0;width:100%;z-index:-1;pointer-events:none;overflow:hidden}
 #fil path{fill:none;stroke:#c0cbff;stroke-width:16;stroke-linecap:round}#ideas button{background:#FAF6EA}@media(max-width:620px){#fil path{stroke-width:8}}</style>
 <script>(()=>{
 const main=document.querySelector('main'),a=document.getElementById('avant'),end=document.querySelector('.band'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches
