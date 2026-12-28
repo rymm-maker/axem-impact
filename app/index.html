@@ -229,7 +229,45 @@ body>*:not(#sheet){display:none!important}
 
 <a class="btn" href="#demande">Réserver 30 minutes</a></div></header>
 
-<main id="haut">
+<main id="haut"><style>
+#potentiel{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:clamp(35px,6vw,90px) 0}
+#potentiel h1{font-size:clamp(43px,5.1vw,80px);line-height:1.04;margin:18px 0 24px;letter-spacing:-.05em}
+#potentiel h1 em{color:var(--b);font-style:normal}
+#potentiel p{font-size:18px;line-height:1.45;margin:16px 0}
+#potentiel .tag{font-size:12px}
+#potentiel .sim{border-radius:26px;padding:clamp(20px,2.65vw,42px);background:#2349ff;color:white;min-width:0}
+#potentiel .presets{display:flex;flex-wrap:wrap;gap:6px;margin:17px 0}
+#potentiel button,#potentiel input{font:inherit;font-size:16px}
+#potentiel .presets button{border:1px solid #ffffff99;padding:7px 13px;border-radius:30px;color:white;background:none;cursor:pointer}
+#potentiel .presets button[aria-pressed=true]{background:var(--c);color:var(--i)}
+#potentiel label{display:block;font-size:14px;min-width:0}
+#potentiel input{width:100%;margin:5px 0 14px;padding:12px;border:0;border-radius:10px;background:white;color:var(--i);height:auto}
+#potentiel .pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#potentiel output{display:block;border-top:1px solid #ffffff66;padding-top:15px;font-size:18px}
+#potentiel strong{display:block;font:inherit;font-size:clamp(36px,4.2vw,68px);letter-spacing:-.05em;line-height:1.18}
+#potentiel small{display:block;line-height:1.4;font-size:14px;margin:10px 0}
+#potentiel a:not(.btn){color:var(--b);text-decoration:underline;text-underline-offset:5px;font-weight:600}
+#potentiel .btn{width:100%;margin-top:8px;color:var(--i);background:var(--c);border-color:var(--c);white-space:normal;text-align:center}
+#potentiel .btn:hover{color:white;background:var(--i)}
+#potentiel :focus-visible{outline:3px solid #f3bb35;outline-offset:3px}
+@media(max-width:900px){#potentiel{grid-template-columns:1fr;gap:24px}#potentiel h1{font-size:clamp(39px,8vw,60px)}#potentiel p{font-size:16px}#potentiel .pair{gap:9px}#potentiel label{font-size:13px}#potentiel .presets button{font-size:14px}}
+@media print{#potentiel{display:none!important}}
+</style>
+<section class="w" id="potentiel"><div><span class="tag">AXEM Impact &nbsp; / &nbsp; Simulation</span>
+<h1>Et si votre équipe <em>récupérait du temps</em> grâce à l’IA ?</h1>
+<p>Choisissez une tâche répétitive. Estimez le temps que vous pourriez libérer, puis découvrez comment AXEM pourrait former votre équipe sur ce cas précis.</p>
+<p id="advice"></p>
+<a href="#story">Et si l’équipe abandonne après la formation ? ↓</a></div>
+<form class="sim" id="scenario"><span class="tag" style="color:white">Votre scénario · 4 semaines</span>
+<div class="presets"><button type="button">Commerce</button><button type="button">RH</button><button type="button">BTP</button></div>
+<label>Tâche à tester<input id="work" required maxlength="110" autocomplete="off"></label>
+<div class="pair"><label>Personnes concernées<input id="simteam" type="number" min="1" max="10000" required></label><label>Fois / personne / semaine<input id="freq" type="number" min="1" max="500" required></label></div>
+<div class="pair"><label>Durée actuelle (min)<input id="nowMin" type="number" min="1" max="1440" required></label><label>Durée visée (min)<input id="aimMin" type="number" min="1" max="1440" required></label></div>
+<output id="projection" aria-live="polite"></output>
+<small>Exemple modifiable. Incluez la relecture dans la durée visée. Cette hypothèse reste à tester sur vos dossiers.</small>
+<button class="btn" type="submit">Préparer mon plan avec AXEM →</button>
+<small>Calcul local, sans coordonnées. À l’étape suivante, vous pourrez choisir d’envoyer la tâche à l’IA. Évitez les données sensibles.</small></form></section>
+
 <section id="story" aria-label="Une équipe du bâtiment, de la formation au bilan">
 <div class="stage">
 <div class="caps">
@@ -316,7 +354,7 @@ body>*:not(#sheet){display:none!important}
 <p>Un premier échange offert avec l’un des deux cofondateurs. Il sert à comprendre votre équipe et vos outils.</p>
 <p><a href="https://axem-ia.fr/" target="_blank" rel="noopener">Découvrir AXEM IA</a></p></div>
 <div class="brief"><span class="tag">Votre demande, prête à envoyer · modifiable</span>
-<textarea id="brief" maxlength="900" aria-label="Votre demande"></textarea>
+<textarea id="brief" maxlength="1800" aria-label="Votre demande"></textarea>
 <div class="acts"><button class="btn" id="copy" type="button">Copier ma demande</button><a class="btn line" id="book" href="https://cal.com/clement-predo-pwh2dk/echange-30min" target="_blank" rel="noopener">Réserver 30 minutes</a></div>
 <p class="note"><a id="mail" href="mailto:contact@axem-ia.fr">Ou l’envoyer par e-mail</a></p>
 <p class="note" id="copied" aria-live="polite">Rien ne part sans vous.</p></div>
@@ -375,6 +413,7 @@ async function post(path,body){
 async function send(value){
  const a=value.trim();if(!a||busy||done)return
  turns.push({q:Q[current],a});busy=true;drawChat()
+ $('read').innerHTML='<p role="status">Lecture en cours… Attendez le résultat avant de valider.</p><button id="add" class="btn" disabled>Lecture en cours…</button>'
  const mine=turns
  let got
  try{got=await post('/lire',{turns})}
@@ -433,12 +472,16 @@ function drawReport(){
 /* L'ouverture : l'équipe du visiteur */
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
 /* La fin : la demande du visiteur */
-let typer,full='',mine=null
+let scenarioInfo=null,manualNote=false;let typer,full='',mine=null
 function finish(){if(typer){clearInterval(typer);typer=null;$('brief').value=full}}
 function brief(live){
+ if(manualNote)return
  clearInterval(typer);typer=null
  const old=$('brief').value
  full='Bonjour Clément, bonjour Alexis,\n'+(mine?'Une tâche prend trop de temps à mon équipe : '+mine.said.replace(/[.\s]+$/,'')+'.\nJ’ai vu que « '+mine.formation.nom+' » pourrait nous aider.':'Une tâche prend trop de temps à mon équipe : (à compléter).')+'\nUn mois après, je veux savoir qui s’en sert encore.\nPouvons-nous en parler 30 minutes ?'
+ if(scenarioInfo&&(!mine||mine.said===scenarioInfo.task)){
+ full='Bonjour Clément, bonjour Alexis,\n\nJe souhaite tester cette tâche avec mon équipe : '+scenarioInfo.task+'.\n'+scenarioInfo.text+'\n'+(mine?'La formation « '+mine.formation.nom+' » semble pertinente.\n':'')+'Pourrions-nous vérifier cette hypothèse sur un dossier en 30 minutes et définir comment suivre l’usage à J+30 ?'
+ }
  let i=0;while(i<old.length&&old[i]===full[i])i++
  if(live===true&&!calm){const step=Math.max(2,Math.ceil((full.length-i)/50));typer=setInterval(()=>{i+=step;$('brief').value=full.slice(0,i);if(i>=full.length)finish()},18)}
  else $('brief').value=full
@@ -452,7 +495,7 @@ async function copy(){
  $('copied').textContent='Demande copiée. Collez-la au moment de réserver.'
  const b=$('copy');b.textContent='✓ Copié';b.classList.add('ok');clearTimeout(back);back=setTimeout(()=>{b.textContent='Copier ma demande';b.classList.remove('ok')},2000)
 }
-$('copy').onclick=copy;$('book').onclick=()=>{copy()};$('brief').oninput=link
+$('copy').onclick=copy;$('book').onclick=()=>{copy()};$('brief').oninput=()=>{manualNote=true;link()}
 
 /* Animations */
 function countUp(box){
@@ -543,7 +586,7 @@ function showPlan(r,said){
   '<div><span class="tag">Avec AXEM</span><p><b>'+link(r.formation,r.formation.nom)+'</b><br>'+esc(r.formation.duree+' · '+r.formation.prix).replace(/(\d) (\d{3}) € HT/,'$1\u00a0$2\u00a0€\u00a0HT')+'<small>Votre OPCO peut financer la formation, selon votre branche et votre dossier.</small>'+(r.service?'Et si besoin : '+link(r.service,r.service.nom):'')+'</p></div>'+
   '<div><span class="tag">Un mois après, on demandera</span><p>« Pour '+esc(r.tache)+', vous servez-vous encore de l’IA ? »</p></div></div>'+
   '<p class="note">Première piste proposée par une IA, à valider avec AXEM. Offres et tarifs repris d’axem-ia.fr le 27 décembre 2026.</p>'+
-  '<p class="next"><a class="btn" href="#exercice">Essayer un exercice d’atelier</a> <a class="btn line" href="#repondre">Répondre comme un salarié</a></p></div>'
+  '<p class="next"><a class="btn" href="#demande">Discuter de ce plan avec AXEM</a> <a class="btn line" href="#exercice">Essayer un exercice d’atelier</a> <a class="btn line" href="#repondre">Répondre comme un salarié</a></p></div>'
   $('during-course').innerHTML=link(r.formation,r.formation.nom)+' · '+esc(r.formation.duree)
  Q.use='Bonjour. Il y a un mois, vous avez suivi la formation IA. Pour '+r.tache+', vous en servez-vous encore ?'
  reset();brief(true)
@@ -697,7 +740,34 @@ all('.roles button').forEach(b=>b.onclick=()=>{show(b.dataset.r);$(b.dataset.r==
 document.addEventListener('click',e=>{const t=e.target.closest('#add,a[href="#bilan"],a[href="#repondre"]');if(!t)return
  if(t.id==='add'){show('d');toast('Nouvelle réponse reçue : le bilan a changé')}else show(t.hash==='#bilan'?'d':'s')},true)
 /* un point rouge prévient qu'une réponse attend chez le dirigeant */
-new MutationObserver(()=>{if($('add')&&role==='s'&&!added&&!document.querySelector('.roles i'))all('.roles [data-r=d]').forEach(b=>b.insertAdjacentHTML('beforeend','<i>+1</i>'))}).observe($('read'),{childList:true,subtree:true})
+new MutationObserver(()=>{if(!added)all('.roles i').forEach(i=>i.remove());if(added&&role==='s'&&!document.querySelector('.roles i'))all('.roles [data-r=d]').forEach(b=>b.insertAdjacentHTML('beforeend','<i>+1</i>'))}).observe($('read'),{childList:true,subtree:true})
 show(location.hash==='#bilan'?'d':'s');phone()
+})()</script><script>(()=>{
+const el=id=>document.getElementById(id)
+const examples=[
+['Rédiger les comptes rendus de rendez-vous',5,4,30,15,'En atelier, partez de notes brutes. Vérifiez que le compte rendu distingue les décisions des points encore à négocier.'],
+['Répondre aux questions fréquentes des candidats',2,10,12,7,'En atelier, préparez un brouillon à partir des réponses validées par les RH. Relisez chaque message avant envoi.'],
+['Préparer une réponse à un appel d’offres',3,2,90,60,'En atelier, repérez les pièces demandées dans le règlement. Vérifiez chaque ligne dans le document source.']]
+const fields=['work','simteam','freq','nowMin','aimMin'].map(el),tabs=[...document.querySelectorAll('#scenario .presets button')]
+function update(){
+const [task,n,f,a,b]=fields.map((e,i)=>i?e.valueAsNumber:e.value.trim())
+const idx=examples.findIndex(x=>x[0]===task)
+tabs.forEach((v,i)=>v.setAttribute('aria-pressed',idx===i))
+el('advice').textContent=examples[idx]?.[5]||'En atelier, chronométrez un premier essai et comparez la qualité du résultat après vérification humaine.'
+const out=el('projection')
+if(!task||fields.some(x=>!x.validity.valid)){out.textContent='Complétez la tâche et les quatre valeurs.';return}
+const mins=(a-b)*n*f*4,h=Math.floor(Math.abs(mins)/60),m=Math.abs(mins)%60
+const duration=(h?h.toLocaleString('fr-FR')+' h ':'')+(m?m+' min':h?'':'0 min')
+const result=duration.trim()+(mins>0?' à récupérer':mins<0?' en plus':' de différence')
+out.innerHTML='<strong>'+result+'</strong>'+n+' × '+f+' × 4 semaines × '+Math.abs(a-b)+' min d’écart'
+return {task,text:n+' personne(s), '+f+' fois par semaine, de '+a+' à '+b+' min par tâche, relecture incluse. Hypothèse sur 4 semaines : '+result+'.'}
+}
+tabs.forEach((t,i)=>t.onclick=()=>{fields.forEach((e,j)=>e.value=examples[i][j]);update()})
+el('scenario').oninput=update;tabs[0].click()
+el('scenario').onsubmit=e=>{
+ e.preventDefault();const v=update();if(!v)return
+ scenarioInfo=v;mine=null;el('card').replaceChildren();el('mytask').value=v.task;el('s-task').value=v.task;el('s-task').dispatchEvent(new Event('input'));brief(false)
+ el('avant').scrollIntoView({block:'start'});el('mytask').focus({preventScroll:true})
+}
 })()</script></body>
 </html>
